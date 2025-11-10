@@ -1,0 +1,82 @@
+html:  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page de Mayip Diop</title>
+  <link rel="stylesheet" href="/CSS/sltye1.css">
+</head>
+<body>
+
+  <!-- Menu de navigation -->
+  <nav>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="Page.HTML" target="_blank">Mon CV</a></li>
+      <li><a href="contact.html" target="_blank">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Section Accueil -->
+  <section id="accueil" class="section visible">
+    <div id="contenu" class="photo-texte">
+      <img src="/IMAGES/RASSOULH.jpg" alt="Photo de Mouhamadou DIALLO" id="photoProfil">
+      <div class="texte">
+        <p>Mouhamadou DIALLO</p>
+        <h1 id="nomPrenom"></h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bouton retour en haut -->
+  <button id="backToTop">↑</button>
+
+  <!-- JavaScript -->
+  <script>
+    // Effet de texte tapé
+    const texte = "Bienvenue sur ma page personnelle.";
+    const titreH1 = document.getElementById("nomPrenom");
+    let index = 0;
+    function typing() {
+      if(index < texte.length){
+        titreH1.textContent += texte[index];
+        index++;
+        setTimeout(typing, 100);
+      }
+    }
+    typing();
+
+    // Changement de couleur du texte
+    const couleurs = ["#ff4b5c", "#0099ff", "#22c55e", "#8b5cf6", "#ffb400"];
+    let i = 0;
+    setInterval(() => {
+      titreH1.style.color = couleurs[i];
+      i = (i + 1) % couleurs.length;
+    }, 1000);
+
+    // Animation au scroll
+    const sections = document.querySelectorAll('.section');
+    function revealSections() {
+      const windowHeight = window.innerHeight;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if(sectionTop < windowHeight - 100){
+          section.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+
+    // Bouton retour en haut
+    const backToTop = document.getElementById("backToTop");
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", () => {
+      backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+  </script>
+
+</body>
+</html>
